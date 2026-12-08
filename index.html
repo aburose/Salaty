@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلاتي | مواقيت الصلاة في جدة</title>
+    
+    <!-- خطوط جوجل العربية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة الأيقونات Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        },
+                        emeraldDeep: {
+                            800: '#064E3B',
+                            900: '#022C22',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص الخطوط والزخارف الإسلامية */
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            transition: background-color 0.5s ease, color 0.4s ease;
+            position: relative;
+        }
+
+        /* طبقة النقوش الهندسية الإسلامية المتداخلة (نجمة ثمانية وأرابيسك) */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-size: 96px 96px;
+            transition: opacity 0.5s ease, background-image 0.5s ease;
+        }
+
+        /* لوحة الخلفية التفاعلية للنقوش الإسلامية والنجوم المضيئة */
+        #islamicInteractiveCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #islamicInteractiveCanvas {
+                opacity: 0.35;
+            }
+        }
+
+        /* نقوش الوضع الليلي: ذهبي دافئ وزمردي على خلفية ليلية عميقة */
+        .islamic-pattern-dark {
+            background-color: #060b16;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(217, 119, 6, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(6, 78, 59, 0.22) 0%, transparent 55%);
+        }
+
+        .islamic-pattern-dark::before {
+            background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-width='0.75' stroke-opacity='0.14'%3E%3Cpolygon points='48,6 59,37 90,48 59,59 48,90 37,59 6,48 37,37'/%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='16' stroke='%2310b981' stroke-opacity='0.18'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23fbbf24' fill-opacity='0.18'/%3E%3Cpath d='M0,48 L12,48 M84,48 L96,48 M48,0 L48,12 M48,84 L48,96' stroke='%2310b981' stroke-opacity='0.22'/%3E%3Cpolygon points='0,0 14,0 0,14' fill='%23fbbf24' fill-opacity='0.08'/%3E%3Cpolygon points='96,0 82,0 96,14' fill='%23fbbf24' fill-opacity='0.08'/%3E%3Cpolygon points='0,96 14,96 0,82' fill='%23fbbf24' fill-opacity='0.08'/%3E%3Cpolygon points='96,96 82,96 96,82' fill='%23fbbf24' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* نقوش الوضع النهاري: درجات عاجية وذهبية هادئة */
+        .islamic-pattern-light {
+            background-color: #faf7f0;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(217, 119, 6, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 90% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 55%);
+        }
+
+        .islamic-pattern-light::before {
+            background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b45309' stroke-width='0.8' stroke-opacity='0.13'%3E%3Cpolygon points='48,6 59,37 90,48 59,59 48,90 37,59 6,48 37,37'/%3E%3Crect x='22' y='22' width='52' height='52'/%3E%3Crect x='22' y='22' width='52' height='52' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='16' stroke='%23059669' stroke-opacity='0.15'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23b45309' fill-opacity='0.15'/%3E%3Cpath d='M0,48 L12,48 M84,48 L96,48 M48,0 L48,12 M48,84 L48,96' stroke='%23059669' stroke-opacity='0.18'/%3E%3Cpolygon points='0,0 14,0 0,14' fill='%23b45309' fill-opacity='0.07'/%3E%3Cpolygon points='96,0 82,0 96,14' fill='%23b45309' fill-opacity='0.07'/%3E%3Cpolygon points='0,96 14,96 0,82' fill='%23b45309' fill-opacity='0.07'/%3E%3Cpolygon points='96,96 82,96 96,82' fill='%23b45309' fill-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ضمان بقاء المحتوى فوق طبقة النقوش */
+        header, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تأثيرات Glassmorphism */
+        .glass-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* وضع الشاشات الذكية (Smart TV / Kiosk Mode) */
+        body.tv-mode {
+            font-size: 1.25rem;
+        }
+        body.tv-mode .tv-hide {
+            display: none !important;
+        }
+        body.tv-mode .tv-enlarge-clock {
+            font-size: 5rem !important;
+            line-height: 1.1;
+        }
+        body.tv-mode .tv-enlarge-countdown {
+            font-size: 4.5rem !important;
+        }
+        body.tv-mode .tv-prayer-card {
+            padding: 1.75rem 1.25rem !important;
+        }
+        body.tv-mode .tv-prayer-time {
+            font-size: 2.35rem !important;
+        }
+        body.tv-mode .tv-prayer-name {
+            font-size: 1.65rem !important;
+        }
+
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.7);
+        }
+
+        /* طباعة الجدول الشهري */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #monthlyModal, #monthlyModal * {
+                visibility: visible;
+            }
+            #monthlyModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="islamic-pattern-dark text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+    <!-- خلفية النقوش الإسلامية التفاعلية المتحركة -->
+    <canvas id="islamicInteractiveCanvas" aria-hidden="true"></canvas>
+
+    <!-- إشعار عائم (Toast Notification) بدلاً من alert() -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 glass-card bg-white/80 dark:bg-slate-900/75 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-amber-300 shadow-lg shadow-emerald-900/20 border border-emerald-400/30">
+                    <!-- أيقونة هلال ومسجد SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.25"/>
+                        <path d="M19 3v4M21 5h-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">صلاتي</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            بوابة الحرمين
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-tajawal flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i>
+                        <span>جدة، المملكة العربية السعودية • تقويم أم القرى</span>
+                        <span id="connectionBadge" class="inline-block px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">متصل</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم السريعة -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- زر اختبار الأذان / الصوت -->
+                <button id="audioToggleBtn" onclick="toggleAudioSettings()" title="إعدادات الأذان والتنبيهات"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                    <i id="audioIcon" data-lucide="volume-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                    <span class="hidden md:inline text-xs font-bold" id="audioStatusText">التنبيه مفعّل</span>
+                </button>
+
+                <!-- زر الجدول الشهري -->
+                <button onclick="openMonthlyModal()" title="الجدول الشهري لأوقات الصلاة"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                    <i data-lucide="calendar-days" class="w-5 h-5 text-amber-500"></i>
+                    <span class="hidden md:inline text-xs font-bold">الجدول الشهري</span>
+                </button>
+
+                <!-- زر وضع الشاشة الذكية / المسجد -->
+                <button id="tvModeBtn" onclick="toggleTvMode()" title="وضع الشاشات الذكية والمساجد"
+                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5">
+                    <i data-lucide="tv" class="w-5 h-5 text-sky-500"></i>
+                    <span class="hidden lg:inline text-xs font-bold">وضع الشاشة</span>
+                </button>
+
+                <!-- زر ملء الشاشة -->
+                <button onclick="toggleFullScreen()" title="ملء الشاشة"
+                    class="hidden sm:flex p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                    <i id="fullscreenIcon" data-lucide="maximize" class="w-5 h-5"></i>
+                </button>
+
+                <!-- زر تبديل الوضع الليلي / النهاري -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي والنهاري"
+                    class="p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-600 dark:text-amber-400 border border-amber-500/30 dark:border-slate-700 transition">
+                    <i id="themeIcon" data-lucide="sun" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- القسم العلوي: الساعة الحية + بطاقة الصلاة القادمة والعداد التنازلي -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- بطاقة الوقت الحالي والتاريخ (5 أعمدة) -->
+            <div class="lg:col-span-5 glass-card bg-white/85 dark:bg-slate-900/70 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-xl flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -left-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500"></i>
+                        توقيت مكة المكرمة / جدة
+                    </span>
+                    <button onclick="toggleTimeFormat()" id="formatBtn" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                        نظام 12 ساعة
+                    </button>
+                </div>
+
+                <!-- الساعة الرقمية الحية -->
+                <div class="my-6 text-center">
+                    <div class="flex items-baseline justify-center gap-2 dir-ltr" dir="ltr">
+                        <span id="liveClockMain" class="tv-enlarge-clock text-5xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white font-cairo">
+                            --:--
+                        </span>
+                        <div class="flex flex-col items-start">
+                            <span id="liveClockSeconds" class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">--</span>
+                            <span id="liveClockPeriod" class="text-xs font-extrabold uppercase text-amber-600 dark:text-amber-400">--</span>
+                        </div>
+                    </div>
+                    <p id="dayNameDisplay" class="mt-2 text-lg font-bold text-emerald-700 dark:text-emerald-400">جاري تحميل اليوم...</p>
+                </div>
+
+                <!-- التاريخ الهجري والميلادي -->
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3 text-center border border-slate-200/50 dark:border-slate-700/50">
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">التاريخ الهجري</span>
+                        <span id="hijriDateDisplay" class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-400">--</span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3 text-center border border-slate-200/50 dark:border-slate-700/50">
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">التاريخ الميلادي</span>
+                        <span id="gregorianDateDisplay" class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-200">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة الصلاة القادمة والعداد التنازلي (7 أعمدة) -->
+            <div class="lg:col-span-7 rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-950 text-white shadow-2xl border border-emerald-500/30 flex flex-col justify-between relative overflow-hidden">
+                <!-- زخرفة خلفية للبطاقة -->
+                <div class="absolute right-0 top-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 relative z-10">
+                    <div class="flex items-center gap-2">
+                        <span id="statusPill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/30 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="countdownLabel">الصلاة القادمة</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-emerald-200/80">
+                        <span>الإقامة بعد الأذان بـ</span>
+                        <select id="iqamahOffsetSelect" onchange="updateIqamahOffset()" class="bg-emerald-900/90 border border-emerald-600/50 rounded-lg px-2 py-1 text-amber-300 font-bold focus:outline-none">
+                            <option value="10">10 د</option>
+                            <option value="15" selected>15 د</option>
+                            <option value="20">20 د</option>
+                            <option value="25">25 د</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- اسم الصلاة القادمة والعداد -->
+                <div class="my-5 flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
+                    <div class="text-center sm:text-right">
+                        <p class="text-sm text-emerald-300/90 font-medium mb-1">حان موعد الاستعداد لـ</p>
+                        <h2 id="nextPrayerName" class="text-4xl sm:text-5xl font-black text-white tracking-tight flex items-center justify-center sm:justify-start gap-3">
+                            <span>--</span>
+                        </h2>
+                        <p class="mt-2 text-base sm:text-lg text-amber-300 font-bold flex items-center justify-center sm:justify-start gap-2">
+                            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                            <span>موعد الأذان: <span id="nextPrayerTime">--:--</span></span>
+                        </p>
+                    </div>
+
+                    <!-- العداد التنازلي الكبير -->
+                    <div class="bg-black/30 backdrop-blur-md border border-white/10 rounded-2xl px-6 py-4 text-center min-w-[230px]">
+                        <span class="text-xs text-emerald-300/80 block mb-1" id="timerSubLabel">الوقت المتبقي للأذان</span>
+                        <div id="countdownTimer" dir="ltr" class="tv-enlarge-countdown text-4xl sm:text-5xl font-black font-cairo tracking-wider text-amber-400">
+                            00:00:00
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم بين الصلاتين -->
+                <div class="relative z-10 space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-emerald-200/80">
+                        <span id="prevPrayerLabel">السابقة: --</span>
+                        <span id="progressPercentLabel">0%</span>
+                        <span id="nextPrayerShortLabel">القادمة: --</span>
+                    </div>
+                    <div class="w-full h-3 bg-black/40 rounded-full overflow-hidden p-0.5 border border-white/10">
+                        <div id="prayerProgressBar" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-amber-500 to-emerald-400 transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الأوسط: بطاقات الصلوات الخمس + الشروق -->
+        <section aria-label="أوقات الصلوات اليومية">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
+                    <span>مواقيت الصلاة اليوم في جدة</span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400" id="calculationMethodText">طريقة أم القرى (الفجر 18.5° • العشاء 90 د)</span>
+            </div>
+
+            <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- القسم السفلي: الأدوات التفاعلية (القبلة + المسبحة والأذكار + تنبيهات الأذان) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 tv-hide">
+            
+            <!-- 1. بطاقة اتجاه القبلة لمدينة جدة (4 أعمدة) -->
+            <div class="lg:col-span-4 glass-card bg-white/85 dark:bg-slate-900/70 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-emerald-500"></i>
+                            <span>اتجاه القبلة من جدة</span>
+                        </h3>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">~ 70 كم لمكة</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        تقع الكعبة المشرفة شرق-جنوب شرق مدينة جدة بزاوية <strong class="text-emerald-600 dark:text-emerald-400" id="qiblaAngleText">97.5°</strong> من الشمال الجغرافي.
+                    </p>
+                </div>
+
+                <!-- بوصلة تفاعلية SVG -->
+                <div class="my-5 flex flex-col items-center justify-center relative">
+                    <div class="relative w-44 h-44 flex items-center justify-center">
+                        <!-- حلقة البوصلة -->
+                        <div id="compassDial" class="w-full h-full rounded-full border-4 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 shadow-inner relative transition-transform duration-300 flex items-center justify-center">
+                            <span class="absolute top-1.5 text-xs font-black text-rose-500">N شمال</span>
+                            <span class="absolute bottom-1.5 text-xs font-bold text-slate-400">S جنوب</span>
+                            <span class="absolute right-2 text-xs font-bold text-slate-400">E شرق</span>
+                            <span class="absolute left-2 text-xs font-bold text-slate-400">W غرب</span>
+                            
+                            <!-- مؤشر القبلة (97.5 درجة باتجاه الشرق-الجنوب الشرقي) -->
+                            <div id="qiblaPointer" class="absolute inset-0 flex items-center justify-center" style="transform: rotate(97.5deg);">
+                                <div class="w-1 h-36 bg-gradient-to-t from-transparent via-amber-500 to-emerald-500 rounded-full relative">
+                                    <!-- أيقونة الكعبة في رأس المؤشر -->
+                                    <div class="w-7 h-7 -top-3 -left-3 absolute rounded-lg bg-slate-950 border-2 border-amber-400 flex items-center justify-center shadow-lg transform -rotate-90">
+                                        <div class="w-4 h-0.5 bg-amber-400 mb-1.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- نقطة المنتصف -->
+                            <div class="w-4 h-4 rounded-full bg-emerald-600 border-2 border-white dark:border-slate-900 z-10"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                    <select id="jeddahDistrictSelect" onchange="updateDistrictQibla()" class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl px-3 py-2 border border-slate-200 dark:border-slate-700 w-full font-bold focus:outline-none">
+                        <option value="97.5">وسط جدة / البلد (97.5°)</option>
+                        <option value="101.2">شمال جدة / أبحر (101.2°)</option>
+                        <option value="99.0">حي الروضة / السلامة (99.0°)</option>
+                        <option value="95.8">جنوب جدة / الخمرة (95.8°)</option>
+                        <option value="98.3">حي الحمدانية / المريخ (98.3°)</option>
+                    </select>
+                    <button onclick="activateDeviceCompass()" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1" title="تفعيل حساس البوصلة في الجوال">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                        <span>تتبع حي</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. بطاقة الأذكار والمسبحة الإلكترونية (5 أعمدة) -->
+            <div class="lg:col-span-5 glass-card bg-white/85 dark:bg-slate-900/70 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="heart-handshake" class="w-5 h-5 text-amber-500"></i>
+                            <span>أذكار ومسبحة إلكترونية</span>
+                        </h3>
+                        <button onclick="nextDhikr()" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                            <span>تغيير الذكر</span>
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+
+                    <!-- بطاقة الذكر المتجدد -->
+                    <div class="bg-gradient-to-br from-emerald-500/10 to-amber-500/10 border border-emerald-500/20 rounded-2xl p-4 min-h-[115px] flex flex-col justify-center text-center">
+                        <p id="dhikrText" class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 leading-relaxed font-tajawal">
+                            "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ"
+                        </p>
+                        <span id="dhikrReward" class="mt-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+                            كلمتان خفيفتان على اللسان، ثقيلتان في الميزان
+                        </span>
+                    </div>
+                </div>
+
+                <!-- عداد التسبيح التفاعلي -->
+                <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block">مجموع التسبيحات</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="tasbihCount" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</span>
+                            <span class="text-xs text-slate-400">/ <span id="tasbihTarget">33</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetTasbih()" title="تصفير العداد" class="p-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="incrementTasbih()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center gap-2 select-none">
+                            <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                            <span>سبّح الآن</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. بطاقة إعدادات الأذان والتنبيهات الصوتية (3 أعمدة) -->
+            <div class="lg:col-span-3 glass-card bg-white/85 dark:bg-slate-900/70 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+                        <i data-lucide="bell" class="w-5 h-5 text-sky-500"></i>
+                        <span>تنبيهات الأذان</span>
+                    </h3>
+
+                    <div class="space-y-3 text-xs">
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 cursor-pointer">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">تشغيل صوت الأذان</span>
+                            <input type="checkbox" id="adhanSoundCheckbox" checked onchange="saveAudioPrefs()" class="w-4 h-4 accent-emerald-600 rounded">
+                        </label>
+
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 cursor-pointer">
+                            <span class="font-bold text-slate-700 dark:text-slate-200">تنبيه قبل الأذان بـ 10 د</span>
+                            <input type="checkbox" id="preAdhanCheckbox" checked onchange="saveAudioPrefs()" class="w-4 h-4 accent-emerald-600 rounded">
+                        </label>
+
+                        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-bold text-slate-700 dark:text-slate-200 block mb-1.5">نغمة التنبيه / الأذان</span>
+                            <select id="adhanToneSelect" onchange="saveAudioPrefs()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-slate-800 dark:text-slate-200 font-bold">
+                                <option value="makkah">تكبيرات الحرم المكي (نغمة روحانية)</option>
+                                <option value="chime">تنبيه المسجد الهادئ</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="testAudioBtn" onclick="playAdhanChime(true)" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span id="testAudioBtnText">تجربة صوت التنبيه</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="tv-hide border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/60 backdrop-blur-md py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-center flex flex-col items-center gap-2">
+                <p class="font-bold text-slate-700 dark:text-slate-300">تصميم وبرمجة : نايف الغامدي - ابو روز (C) 2026</p>
+                <a href="https://wa.me/966545260991?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%84%D8%A7%D8%AA%D9%8A."
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="للتواصل واتساب على الرقم 966545260991"
+                   class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-600/15 hover:bg-emerald-600/25 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold text-xs transition active:scale-95">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                    <span>للتواصل واتساب</span>
+                    <span dir="ltr" class="font-mono text-[11px] opacity-85">+966 54 526 0991</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة الجدول الشهري المنبثقة (Monthly Schedule Modal) -->
+    <div id="monthlyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- رأس النافذة -->
+            <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5 text-emerald-500"></i>
+                        <span>جدول أوقات الصلاة الشهري - مدينة جدة</span>
+                    </h3>
+                    <p id="monthlyModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">تقويم أم القرى</p>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button onclick="exportMonthlyCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>تصدير CSV</span>
+                    </button>
+                    <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة</span>
+                    </button>
+                    <button onclick="closeMonthlyModal()" class="p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوى الجدول -->
+            <div class="overflow-auto p-4 sm:p-6 flex-grow">
+                <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-emerald-900 text-white">
+                            <th class="p-3 rounded-tr-xl">التاريخ الميلادي</th>
+                            <th class="p-3">التاريخ الهجري</th>
+                            <th class="p-3">الفجر</th>
+                            <th class="p-3">الشروق</th>
+                            <th class="p-3">الظهر</th>
+                            <th class="p-3">العصر</th>
+                            <th class="p-3">المغرب</th>
+                            <th class="p-3 rounded-tl-xl">العشاء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthlyTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                        <tr><td colspan="8" class="p-8 text-center text-slate-500">جاري تحميل بيانات الشهر...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود البرمجة الكامل للتطبيق -->
+    <script>
+        /**
+         * ============================================================================
+         * تطبيق صلاتي - مواقيت الصلاة لمدينة جدة
+         * المطور: النظام الذكي لتصميم تطبيقات الويب
+         * المزايا: جلب من Aladhan API (method=4 أم القرى) + حساب فلكي احتياطي Offline
+         * ============================================================================
+         */
+
+        // الثوابت الجغرافية لمدينة جدة
+        const JEDDAH_COORDS = {
+            lat: 21.5433,
+            lng: 39.1728,
+            timezone: 'Asia/Riyadh'
+        };
+
+        // حالة التطبيق العامة (State)
+        const appState = {
+            timings: null,          // أوقات الصلاة اليومية بصيغة 24 ساعة { Fajr: "05:12", ... }
+            hijriDate: '',
+            gregorianDate: '',
+            dayName: '',
+            is24Hour: false,        // نظام 12 أو 24 ساعة
+            iqamahOffset: 15,       // دقائق الإقامة بعد الأذان
+            audioEnabled: true,
+            preAdhanAlert: true,
+            adhanTone: 'makkah',
+            tasbihCount: 0,
+            currentDhikrIndex: 0,
+            monthlyData: [],
+            lastTriggeredAdhan: '',
+            lastTriggeredPreAdhan: '',
+            isPlayingAudio: false,
+            audioCtx: null
+        };
+
+        // قائمة الصلوات بالترتيب مع الأيقونات والألوان
+        const PRAYERS_META = [
+            { key: 'Fajr', name: 'الفجر', icon: 'sunrise', isFard: true },
+            { key: 'Sunrise', name: 'الشروق', icon: 'sun', isFard: false },
+            { key: 'Dhuhr', name: 'الظهر', icon: 'sun-medium', isFard: true },
+            { key: 'Asr', name: 'العصر', icon: 'cloud-sun', isFard: true },
+            { key: 'Maghrib', name: 'المغرب', icon: 'sunset', isFard: true },
+            { key: 'Isha', name: 'العشاء', icon: 'moon-star', isFard: true }
+        ];
+
+        // قائمة الأذكار المتجددة
+        const ADHKAR_LIST = [
+            { text: '"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ"', reward: 'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان' },
+            { text: '"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ"', reward: 'غُفرت ذنوبه وإن كان قد فرّ من الزحف' },
+            { text: '"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"', reward: 'كانت له عدل عشر رقاب، وكتبت له مائة حسنة' },
+            { text: '"اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ"', reward: 'من صلى عليّ صلاة صلى الله عليه بها عشراً' },
+            { text: '"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ"', reward: 'من جوامع الدعاء المستحب بعد الصلوات' }
+        ];
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadSavedPreferences();
+            initInteractiveIslamicBackground();
+            initPrayerTimes();
+            startLiveClock();
+        });
+
+        /**
+         * ============================================================================
+         * محرك الخلفية الإسلامية التفاعلية (HTML5 Canvas)
+         * يرسم نجوماً إسلامية ثمانية دوارة، جزيئات نور ذهبية وزمردية، وهالة تفاعلية
+         * تتبع مؤشر الفأرة واللمس وتطلق موجات نجمية عند النقر.
+         * ============================================================================
+         */
+        function initInteractiveIslamicBackground() {
+            const canvas = document.getElementById('islamicInteractiveCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            // حالة المؤشر والتفاعل
+            const pointer = {
+                x: width * 0.5,
+                y: height * 0.35,
+                targetX: width * 0.5,
+                targetY: height * 0.35,
+                active: false
+            };
+
+            let stars = [];
+            let motes = [];
+            let ripples = [];
+            let tick = 0;
+
+            // بناء شبكة النجوم الهندسية الإسلامية وجزيئات النور
+            function buildScene() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+
+                stars = [];
+                const spacing = width < 640 ? 155 : 195;
+                const cols = Math.ceil(width / spacing) + 2;
+                const rows = Math.ceil(height / spacing) + 2;
+
+                for (let r = -1; r < rows; r++) {
+                    for (let c = -1; c < cols; c++) {
+                        const offsetX = (r % 2 === 0) ? 0 : spacing * 0.5;
+                        stars.push({
+                            baseX: c * spacing + offsetX,
+                            baseY: r * spacing,
+                            radius: width < 640 ? 22 : 28,
+                            angle: (r + c) * 0.35,
+                            rotSpeed: ((r + c) % 2 === 0 ? 1 : -1) * 0.0022,
+                            phase: Math.random() * Math.PI * 2,
+                            depth: 0.4 + ((r * 3 + c) % 4) * 0.2
+                        });
+                    }
+                }
+
+                // جزيئات النور العائمة (غبار ذهبي وزمردي)
+                const moteCount = Math.min(55, Math.max(24, Math.floor((width * height) / 26000)));
+                motes = [];
+                for (let i = 0; i < moteCount; i++) {
+                    motes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: -0.15 - Math.random() * 0.3,
+                        size: 1.2 + Math.random() * 2.3,
+                        alpha: 0.25 + Math.random() * 0.55,
+                        pulsePhase: Math.random() * Math.PI * 2,
+                        isGold: Math.random() > 0.38
+                    });
+                }
+            }
+
+            // رسم نجمة إسلامية ثمانية (خاتم / ربع الحزب)
+            function drawIslamicOctagram(x, y, radius, rotation, strokeStyle, fillStyle, lineWidth) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+
+                const half = radius * 0.72;
+                ctx.lineWidth = lineWidth;
+                ctx.strokeStyle = strokeStyle;
+
+                // المربع الأول
+                ctx.strokeRect(-half, -half, half * 2, half * 2);
+
+                // المربع الثاني بزاوية 45 درجة
+                ctx.rotate(Math.PI / 4);
+                ctx.strokeRect(-half, -half, half * 2, half * 2);
+
+                // دائرة مركزية دقيقة
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.32, 0, Math.PI * 2);
+                ctx.stroke();
+
+                if (fillStyle) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, radius * 0.11, 0, Math.PI * 2);
+                    ctx.fillStyle = fillStyle;
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            // مستمعو الأحداث للفأرة واللمس والنقر
+            window.addEventListener('resize', buildScene);
+
+            window.addEventListener('mousemove', (e) => {
+                pointer.targetX = e.clientX;
+                pointer.targetY = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    pointer.targetX = e.touches[0].clientX;
+                    pointer.targetY = e.touches[0].clientY;
+                    pointer.active = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    const t = e.touches[0];
+                    pointer.targetX = t.clientX;
+                    pointer.targetY = t.clientY;
+                    pointer.active = true;
+                    spawnStarRipple(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('click', (e) => {
+                // تجاهل النقر على الأزرار والمدخلات للحفاظ على التركيز
+                if (e.target.closest('button, select, input, a, table')) return;
+                spawnStarRipple(e.clientX, e.clientY);
+            });
+
+            function spawnStarRipple(x, y) {
+                if (prefersReducedMotion) return;
+                ripples.push({
+                    x,
+                    y,
+                    radius: 14,
+                    maxRadius: 175,
+                    alpha: 0.45,
+                    rotation: Math.random() * Math.PI
+                });
+                if (ripples.length > 6) ripples.shift();
+            }
+
+            buildScene();
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                const isDark = document.documentElement.classList.contains('dark');
+                const isTvMode = document.body.classList.contains('tv-mode');
+                const speedFactor = prefersReducedMotion ? 0.15 : (isTvMode ? 0.4 : 1);
+
+                tick += 0.015 * speedFactor;
+
+                // تنعيم حركة المؤشر (Lerp)
+                pointer.x += (pointer.targetX - pointer.x) * 0.07;
+                pointer.y += (pointer.targetY - pointer.y) * 0.07;
+
+                // 1. هالة نورانية ناعمة تتبع المؤشر/اللمس
+                if (pointer.active && !isTvMode) {
+                    const auraRadius = 230;
+                    const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, auraRadius);
+                    if (isDark) {
+                        grad.addColorStop(0, 'rgba(251, 191, 36, 0.13)');
+                        grad.addColorStop(0.5, 'rgba(16, 185, 129, 0.06)');
+                        grad.addColorStop(1, 'rgba(6, 11, 22, 0)');
+                    } else {
+                        grad.addColorStop(0, 'rgba(217, 119, 6, 0.11)');
+                        grad.addColorStop(0.5, 'rgba(5, 150, 105, 0.05)');
+                        grad.addColorStop(1, 'rgba(250, 247, 240, 0)');
+                    }
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(pointer.x, pointer.y, auraRadius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 2. رسم النجوم الإسلامية الدوارة مع تأثير العمق (Parallax) والإضاءة التفاعلية
+                const normX = (pointer.x / Math.max(1, width) - 0.5) * 26;
+                const normY = (pointer.y / Math.max(1, height) - 0.5) * 26;
+
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.angle += s.rotSpeed * speedFactor;
+
+                    const px = s.baseX - normX * s.depth;
+                    const py = s.baseY - normY * s.depth;
+
+                    const dx = px - pointer.x;
+                    const dy = py - pointer.y;
+                    const dist = Math.hypot(dx, dy);
+                    const proximity = pointer.active ? Math.max(0, 1 - dist / 240) : 0;
+
+                    const breathe = 1 + Math.sin(tick + s.phase) * 0.06 + proximity * 0.16;
+                    const r = s.radius * breathe;
+
+                    const baseAlpha = isDark ? 0.11 : 0.10;
+                    const boostAlpha = proximity * (isDark ? 0.28 : 0.22);
+                    const alpha = Math.min(0.45, baseAlpha + boostAlpha);
+
+                    const strokeColor = isDark
+                        ? `rgba(251, 191, 36, ${alpha.toFixed(3)})`
+                        : `rgba(180, 83, 9, ${alpha.toFixed(3)})`;
+
+                    const fillColor = proximity > 0.15
+                        ? (isDark ? `rgba(16, 185, 129, ${(proximity * 0.45).toFixed(3)})` : `rgba(5, 150, 105, ${(proximity * 0.35).toFixed(3)})`)
+                        : null;
+
+                    drawIslamicOctagram(px, py, r, s.angle + proximity * 0.35, strokeColor, fillColor, 0.85 + proximity * 0.7);
+                }
+
+                // 3. رسم جزيئات النور المتطايرة والتفاعل معها
+                for (let i = 0; i < motes.length; i++) {
+                    const m = motes[i];
+                    m.x += m.vx * speedFactor;
+                    m.y += m.vy * speedFactor;
+                    m.pulsePhase += 0.03 * speedFactor;
+
+                    // تنافر لطيف مع المؤشر
+                    if (pointer.active) {
+                        const dx = m.x - pointer.x;
+                        const dy = m.y - pointer.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 1 && dist < 130) {
+                            const force = (1 - dist / 130) * 0.65;
+                            m.x += (dx / dist) * force;
+                            m.y += (dy / dist) * force;
+                        }
+                    }
+
+                    // إعادة التدوير عند الخروج من حدود الشاشة
+                    if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
+                    if (m.x < -10) m.x = width + 10;
+                    if (m.x > width + 10) m.x = -10;
+
+                    const twinkle = 0.55 + 0.45 * Math.sin(m.pulsePhase);
+                    const finalAlpha = m.alpha * twinkle * (isTvMode ? 0.5 : 1);
+
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+                    if (m.isGold) {
+                        ctx.fillStyle = isDark
+                            ? `rgba(251, 191, 36, ${finalAlpha.toFixed(3)})`
+                            : `rgba(217, 119, 6, ${(finalAlpha * 0.85).toFixed(3)})`;
+                    } else {
+                        ctx.fillStyle = isDark
+                            ? `rgba(52, 211, 153, ${finalAlpha.toFixed(3)})`
+                            : `rgba(5, 150, 105, ${(finalAlpha * 0.8).toFixed(3)})`;
+                    }
+                    ctx.fill();
+                }
+
+                // 4. رسم موجات النجوم الهندسية عند النقر أو اللمس
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.radius += 2.6;
+                    rp.rotation += 0.018;
+                    rp.alpha *= 0.962;
+
+                    const stroke = isDark
+                        ? `rgba(251, 191, 36, ${rp.alpha.toFixed(3)})`
+                        : `rgba(180, 83, 9, ${rp.alpha.toFixed(3)})`;
+
+                    drawIslamicOctagram(rp.x, rp.y, rp.radius, rp.rotation, stroke, null, 1.1);
+
+                    if (rp.radius >= rp.maxRadius || rp.alpha <= 0.015) {
+                        ripples.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        /**
+         * تحميل التفضيلات المحفوظة من localStorage
+         */
+        function loadSavedPreferences() {
+            // الوضع الليلي / النهاري
+            const savedTheme = localStorage.getItem('jeddah_theme') || 'dark';
+            applyTheme(savedTheme);
+
+            // نظام الساعة
+            const saved24 = localStorage.getItem('jeddah_24h');
+            if (saved24 === 'true') {
+                appState.is24Hour = true;
+                document.getElementById('formatBtn').textContent = 'نظام 24 ساعة';
+            }
+
+            // مدة الإقامة
+            const savedIqamah = localStorage.getItem('jeddah_iqamah');
+            if (savedIqamah) {
+                appState.iqamahOffset = parseInt(savedIqamah, 10);
+                document.getElementById('iqamahOffsetSelect').value = savedIqamah;
+            }
+
+            // إعدادات الصوت
+            const savedAudio = localStorage.getItem('jeddah_audio');
+            if (savedAudio !== null) {
+                appState.audioEnabled = savedAudio === 'true';
+                document.getElementById('adhanSoundCheckbox').checked = appState.audioEnabled;
+                updateAudioHeaderUI();
+            }
+
+            const savedPreAdhan = localStorage.getItem('jeddah_preadhan');
+            if (savedPreAdhan !== null) {
+                appState.preAdhanAlert = savedPreAdhan === 'true';
+                document.getElementById('preAdhanCheckbox').checked = appState.preAdhanAlert;
+            }
+
+            const savedTone = localStorage.getItem('jeddah_tone');
+            if (savedTone) {
+                appState.adhanTone = savedTone;
+                document.getElementById('adhanToneSelect').value = savedTone;
+            }
+
+            // عداد التسبيح
+            const savedTasbih = localStorage.getItem('jeddah_tasbih');
+            if (savedTasbih) {
+                appState.tasbihCount = parseInt(savedTasbih, 10) || 0;
+                document.getElementById('tasbihCount').textContent = appState.tasbihCount;
+            }
+        }
+
+        /**
+         * جلب أوقات الصلاة لمدينة جدة من Aladhan API (method=4 تقويم أم القرى)
+         * مع وجود حساب فلكي احتياطي مدمج في حال تعذر الاتصال بالإنترنت
+         */
+        async function initPrayerTimes() {
+            const badge = document.getElementById('connectionBadge');
+            try {
+                // الحصول على تاريخ جدة الحالي
+                const jeddahNow = getJeddahDateObject();
+                const dd = String(jeddahNow.getDate()).padStart(2, '0');
+                const mm = String(jeddahNow.getMonth() + 1).padStart(2, '0');
+                const yyyy = jeddahNow.getFullYear();
+
+                const url = `https://api.aladhan.com/v1/timingsByCity/${dd}-${mm}-${yyyy}?city=Jeddah&country=Saudi%20Arabia&method=4`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('API Error');
+                
+                const json = await response.json();
+                const data = json.data;
+
+                // تنظيف الأوقات (إزالة (AST) إن وجدت)
+                const cleanTime = (t) => t.split(' ')[0];
+                appState.timings = {
+                    Fajr: cleanTime(data.timings.Fajr),
+                    Sunrise: cleanTime(data.timings.Sunrise),
+                    Dhuhr: cleanTime(data.timings.Dhuhr),
+                    Asr: cleanTime(data.timings.Asr),
+                    Maghrib: cleanTime(data.timings.Maghrib),
+                    Isha: cleanTime(data.timings.Isha)
+                };
+
+                // التاريخ الهجري والميلادي من المصدر الرسمي
+                const h = data.date.hijri;
+                appState.hijriDate = `${h.day} ${h.month.ar} ${h.year} هـ`;
+                appState.dayName = h.weekday.ar;
+                appState.gregorianDate = formatArabicGregorian(jeddahNow);
+
+                // حفظ في التخزين المحلي كنسخة احتياطية حديثة
+                localStorage.setItem('jeddah_cached_timings', JSON.stringify({
+                    dateKey: `${yyyy}-${mm}-${dd}`,
+                    timings: appState.timings,
+                    hijriDate: appState.hijriDate,
+                    dayName: appState.dayName
+                }));
+
+                badge.textContent = 'مباشر • أم القرى';
+                badge.className = 'inline-block px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold';
+
+            } catch (error) {
+                console.warn('تعذر الاتصال بالخادم، تم تفعيل الحساب الفلكي المحلي لمدينة جدة:', error);
+                const jeddahNow = getJeddahDateObject();
+                appState.timings = calculateJeddahPrayerTimesOffline(jeddahNow);
+                appState.dayName = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', timeZone: 'Asia/Riyadh' }).format(new Date());
+                appState.hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Riyadh' }).format(new Date());
+                appState.gregorianDate = formatArabicGregorian(jeddahNow);
+
+                badge.textContent = 'وضع محلي (Offline)';
+                badge.className = 'inline-block px-1.5 py-0.5 rounded text-[10px] bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold';
+            }
+
+            // تحديث الواجهة بالبيانات
+            document.getElementById('dayNameDisplay').textContent = appState.dayName;
+            document.getElementById('hijriDateDisplay').textContent = appState.hijriDate;
+            document.getElementById('gregorianDateDisplay').textContent = appState.gregorianDate;
+
+            renderPrayerCards();
+            updateCountdownAndStatus();
+        }
+
+        /**
+         * خوارزمية حساب فلكية مدمجة (Fallback) لمدينة جدة وفق معايير أم القرى
+         * الفجر: 18.5 درجة، العشاء: 90 دقيقة بعد المغرب، العصر: شافعي/جمهور
+         */
+        function calculateJeddahPrayerTimesOffline(date) {
+            const lat = JEDDAH_COORDS.lat;
+            const lng = JEDDAH_COORDS.lng;
+            const tz = 3; // توقيت السعودية UTC+3
+
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = date - start;
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            // زاوية ميل الشمس ومعادلة الزمن
+            const B = (360 / 365) * (dayOfYear - 81) * (Math.PI / 180);
+            const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+            const decl = 23.45 * Math.sin(B) * (Math.PI / 180);
+            const latRad = lat * (Math.PI / 180);
+
+            // وقت الظهر الفلكي
+            const solarNoon = 12 + tz - (lng / 15) - (eot / 60);
+
+            // دالة حساب زاوية الساعة لارتفاع معين للشمس
+            const hourAngle = (angleDeg) => {
+                const angleRad = angleDeg * (Math.PI / 180);
+                const cosH = (Math.sin(angleRad) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+                const clamped = Math.max(-1, Math.min(1, cosH));
+                return (Math.acos(clamped) * (180 / Math.PI)) / 15;
+            };
+
+            const fajrH = hourAngle(-18.5);
+            const sunriseH = hourAngle(-0.833);
+            // زاوية العصر (ظل الشيء مثله)
+            const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(latRad - decl)))) * (180 / Math.PI);
+            const asrH = hourAngle(asrAlt);
+
+            const formatDecHours = (dec) => {
+                let h = Math.floor(dec);
+                let m = Math.round((dec - h) * 60);
+                if (m === 60) { h += 1; m = 0; }
+                return `${String((h + 24) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            };
+
+            const maghribDec = solarNoon + sunriseH + (2 / 60); // احتياط دقيقتين لأم القرى
+            const ishaDec = maghribDec + 1.5; // 90 دقيقة بعد المغرب في تقويم أم القرى
+
+            return {
+                Fajr: formatDecHours(solarNoon - fajrH),
+                Sunrise: formatDecHours(solarNoon - sunriseH),
+                Dhuhr: formatDecHours(solarNoon + (2 / 60)),
+                Asr: formatDecHours(solarNoon + asrH),
+                Maghrib: formatDecHours(maghribDec),
+                Isha: formatDecHours(ishaDec)
+            };
+        }
+
+        /**
+         * الحصول على كائن Date يمثل التوقيت الحالي في جدة (Asia/Riyadh)
+         */
+        function getJeddahDateObject() {
+            const now = new Date();
+            const riyadhStr = now.toLocaleString('en-US', { timeZone: 'Asia/Riyadh' });
+            return new Date(riyadhStr);
+        }
+
+        function formatArabicGregorian(date) {
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()} م`;
+        }
+
+        /**
+         * تحويل وقت "HH:MM" إلى صيغة العرض المطلوبة (12 أو 24 ساعة)
+         */
+        function formatDisplayTime(time24) {
+            if (!time24) return '--:--';
+            const [hStr, mStr] = time24.split(':');
+            let h = parseInt(hStr, 10);
+            if (appState.is24Hour) {
+                return `${String(h).padStart(2, '0')}:${mStr}`;
+            }
+            const period = h >= 12 ? 'م' : 'ص';
+            h = h % 12 || 12;
+            return `${h}:${mStr} <span class="text-xs font-bold opacity-80">${period}</span>`;
+        }
+
+        /**
+         * رسم بطاقات الصلوات الست
+         */
+        function renderPrayerCards(activeKey = null) {
+            const grid = document.getElementById('prayerCardsGrid');
+            if (!appState.timings) return;
+
+            grid.innerHTML = PRAYERS_META.map(prayer => {
+                const time24 = appState.timings[prayer.key];
+                const isNext = prayer.key === activeKey;
+
+                // حساب وقت الإقامة للصلوات المفروضة
+                let iqamahHtml = '';
+                if (prayer.isFard) {
+                    const [h, m] = time24.split(':').map(Number);
+                    const totalMins = h * 60 + m + appState.iqamahOffset;
+                    const iqH = Math.floor(totalMins / 60) % 24;
+                    const iqM = totalMins % 60;
+                    const iq24 = `${String(iqH).padStart(2, '0')}:${String(iqM).padStart(2, '0')}`;
+                    iqamahHtml = `<span class="text-[11px] opacity-75 mt-1 block">الإقامة: ${formatDisplayTime(iq24).replace(/<[^>]*>/g, '')}</span>`;
+                } else {
+                    iqamahHtml = `<span class="text-[11px] opacity-60 mt-1 block">بداية الضحى</span>`;
+                }
+
+                if (isNext) {
+                    return `
+                        <div class="tv-prayer-card relative rounded-3xl p-4 sm:p-5 bg-gradient-to-b from-emerald-600 to-emerald-900 text-white shadow-xl shadow-emerald-900/30 border-2 border-amber-400 transform -translate-y-1 transition-all duration-300 flex flex-col items-center text-center">
+                            <span class="absolute -top-2.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow">القادمة</span>
+                            <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-amber-300 mb-2">
+                                <i data-lucide="${prayer.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="tv-prayer-name text-sm sm:text-base font-extrabold text-amber-200">${prayer.name}</span>
+                            <div class="tv-prayer-time text-xl sm:text-2xl font-black mt-1 tracking-tight" dir="ltr">${formatDisplayTime(time24)}</div>
+                            ${iqamahHtml}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="tv-prayer-card glass-card bg-white/85 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800/90 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 dark:bg-slate-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-2">
+                            <i data-lucide="${prayer.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="tv-prayer-name text-sm sm:text-base font-bold text-slate-700 dark:text-slate-300">${prayer.name}</span>
+                        <div class="tv-prayer-time text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1 tracking-tight" dir="ltr">${formatDisplayTime(time24)}</div>
+                        ${iqamahHtml}
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        /**
+         * تشغيل الساعة الحية والعداد التنازلي كل ثانية
+         */
+        function startLiveClock() {
+            const updateTick = () => {
+                const now = getJeddahDateObject();
+                const hours24 = now.getHours();
+                const minutes = now.getMinutes();
+                const seconds = now.getSeconds();
+
+                // تحديث الساعة الرقمية
+                const secStr = String(seconds).padStart(2, '0');
+                if (appState.is24Hour) {
+                    document.getElementById('liveClockMain').textContent = `${String(hours24).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+                    document.getElementById('liveClockPeriod').textContent = '24H';
+                } else {
+                    const h12 = hours24 % 12 || 12;
+                    document.getElementById('liveClockMain').textContent = `${String(h12).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+                    document.getElementById('liveClockPeriod').textContent = hours24 >= 12 ? 'مساءً' : 'صباحاً';
+                }
+                document.getElementById('liveClockSeconds').textContent = secStr;
+
+                // تحديث العداد التنازلي للصلاة القادمة
+                updateCountdownAndStatus(now);
+
+                // إعادة جلب المواقيت عند منتصف الليل
+                if (hours24 === 0 && minutes === 0 && seconds === 1) {
+                    initPrayerTimes();
+                }
+            };
+
+            updateTick();
+            setInterval(updateTick, 1000);
+        }
+
+        /**
+         * حساب الصلاة القادمة، العداد التنازلي، حالة الإقامة، وشريط التقدم
+         */
+        let currentHighlightedPrayer = null;
+
+        function updateCountdownAndStatus(now = getJeddahDateObject()) {
+            if (!appState.timings) return;
+
+            const currentSecondsOfDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+            // تحويل أوقات اليوم إلى ثوانٍ منذ منتصف الليل
+            const schedule = PRAYERS_META.map(p => {
+                const [h, m] = appState.timings[p.key].split(':').map(Number);
+                return {
+                    ...p,
+                    timeStr: appState.timings[p.key],
+                    seconds: h * 3600 + m * 60
+                };
+            });
+
+            // التحقق هل نحن حالياً في فترة انتظار الإقامة بعد أحد الأذانات المفروضة؟
+            let activeIqamahPrayer = null;
+            for (const p of schedule) {
+                if (p.isFard) {
+                    const iqamahEndSec = p.seconds + (appState.iqamahOffset * 60);
+                    if (currentSecondsOfDay >= p.seconds && currentSecondsOfDay < iqamahEndSec) {
+                        activeIqamahPrayer = { ...p, remainingSec: iqamahEndSec - currentSecondsOfDay };
+                        break;
+                    }
+                }
+            }
+
+            // تحديد الصلاة القادمة والسابقة
+            let nextPrayer = null;
+            let prevPrayer = null;
+            let diffSeconds = 0;
+            let totalIntervalSeconds = 1;
+
+            for (let i = 0; i < schedule.length; i++) {
+                if (schedule[i].seconds > currentSecondsOfDay) {
+                    nextPrayer = schedule[i];
+                    prevPrayer = i > 0 ? schedule[i - 1] : { ...schedule[schedule.length - 1], seconds: schedule[schedule.length - 1].seconds - 86400 };
+                    diffSeconds = nextPrayer.seconds - currentSecondsOfDay;
+                    totalIntervalSeconds = nextPrayer.seconds - prevPrayer.seconds;
+                    break;
+                }
+            }
+
+            // إذا انتهت صلاة العشاء، فالصلاة القادمة هي فجر الغد
+            if (!nextPrayer) {
+                nextPrayer = schedule[0];
+                prevPrayer = schedule[schedule.length - 1];
+                diffSeconds = (86400 - currentSecondsOfDay) + nextPrayer.seconds;
+                totalIntervalSeconds = (86400 - prevPrayer.seconds) + nextPrayer.seconds;
+            }
+
+            // تحديث تمييز البطاقة إذا تغيرت الصلاة القادمة
+            if (currentHighlightedPrayer !== nextPrayer.key) {
+                currentHighlightedPrayer = nextPrayer.key;
+                renderPrayerCards(nextPrayer.key);
+            }
+
+            // تحديث واجهة البطاقة الرئيسية (إما عداد الإقامة أو عداد الأذان القادم)
+            const statusPillText = document.getElementById('countdownLabel');
+            const timerSubLabel = document.getElementById('timerSubLabel');
+            const nextPrayerNameEl = document.getElementById('nextPrayerName');
+            const nextPrayerTimeEl = document.getElementById('nextPrayerTime');
+
+            if (activeIqamahPrayer) {
+                statusPillText.textContent = 'وقت انتظار الإقامة';
+                timerSubLabel.textContent = `متبقي على إقامة صلاة ${activeIqamahPrayer.name}`;
+                nextPrayerNameEl.innerHTML = `<span>إقامة ${activeIqamahPrayer.name}</span>`;
+                nextPrayerTimeEl.innerHTML = formatDisplayTime(activeIqamahPrayer.timeStr);
+                document.getElementById('countdownTimer').textContent = formatDuration(activeIqamahPrayer.remainingSec);
+            } else {
+                statusPillText.textContent = 'الصلاة القادمة';
+                timerSubLabel.textContent = 'الوقت المتبقي للأذان';
+                nextPrayerNameEl.innerHTML = `<span>${nextPrayer.name}</span>`;
+                nextPrayerTimeEl.innerHTML = formatDisplayTime(nextPrayer.timeStr);
+                document.getElementById('countdownTimer').textContent = formatDuration(diffSeconds);
+            }
+
+            // تحديث شريط التقدم
+            const elapsed = Math.max(0, totalIntervalSeconds - diffSeconds);
+            const pct = Math.min(100, Math.max(0, Math.round((elapsed / totalIntervalSeconds) * 100)));
+            document.getElementById('prayerProgressBar').style.width = `${pct}%`;
+            document.getElementById('progressPercentLabel').textContent = `${pct}%`;
+            document.getElementById('prevPrayerLabel').textContent = `السابقة: ${prevPrayer.name}`;
+            document.getElementById('nextPrayerShortLabel').textContent = `القادمة: ${nextPrayer.name}`;
+
+            // إطلاق التنبيهات الصوتية عند حلول الأذان أو قبله بـ 10 دقائق
+            const todayTag = `${now.getDate()}-${nextPrayer.key}`;
+            if (diffSeconds === 0 && appState.lastTriggeredAdhan !== todayTag) {
+                appState.lastTriggeredAdhan = todayTag;
+                showToast(`حان الآن موعد أذان ${nextPrayer.name} حسب التوقيت المحلي لمدينة جدة`, 'emerald');
+                if (appState.audioEnabled) playAdhanChime(false);
+            } else if (diffSeconds === 600 && appState.preAdhanAlert && appState.lastTriggeredPreAdhan !== todayTag) {
+                appState.lastTriggeredPreAdhan = todayTag;
+                showToast(`تبقى 10 دقائق على أذان ${nextPrayer.name}`, 'amber');
+                if (appState.audioEnabled) playSoftBell();
+            }
+        }
+
+        function formatDuration(totalSec) {
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        /**
+         * ============================================================================
+         * نظام الصوت والتنبيهات (Web Audio API بدون ملفات خارجية لضمان الموثوقية)
+         * ============================================================================
+         */
+        function playAdhanChime(isTest = false) {
+            try {
+                if (!appState.audioCtx) {
+                    appState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (appState.audioCtx.state === 'suspended') {
+                    appState.audioCtx.resume();
+                }
+
+                const ctx = appState.audioCtx;
+                const now = ctx.currentTime;
+
+                // مقام حجازي روحاني يحاكي نغمة تكبيرة الأذان (الله أكبر)
+                const notes = appState.adhanTone === 'makkah'
+                    ? [
+                        { freq: 293.66, start: 0.0, dur: 0.9 },  // D4
+                        { freq: 311.13, start: 0.95, dur: 0.7 }, // Eb4
+                        { freq: 369.99, start: 1.7, dur: 1.1 },  // F#4
+                        { freq: 392.00, start: 2.9, dur: 1.5 },  // G4
+                        { freq: 369.99, start: 4.5, dur: 0.8 },  // F#4
+                        { freq: 293.66, start: 5.4, dur: 1.8 }   // D4
+                      ]
+                    : [
+                        { freq: 523.25, start: 0.0, dur: 0.6 },  // C5
+                        { freq: 659.25, start: 0.65, dur: 0.6 }, // E5
+                        { freq: 783.99, start: 1.3, dur: 1.2 }   // G5
+                      ];
+
+                notes.forEach(n => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+                    gain.gain.setValueAtTime(0.001, now + n.start);
+                    gain.gain.exponentialRampToValueAtTime(0.25, now + n.start + 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + n.start);
+                    osc.stop(now + n.start + n.dur + 0.05);
+                });
+
+                if (isTest) {
+                    showToast('تم تشغيل نغمة التنبيه بنجاح', 'emerald');
+                }
+            } catch (e) {
+                showToast('يرجى التفاعل مع الصفحة أولاً لتفعيل الصوت', 'amber');
+            }
+        }
+
+        function playSoftBell() {
+            try {
+                if (!appState.audioCtx) {
+                    appState.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const ctx = appState.audioCtx;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 1.2);
+            } catch (e) {}
+        }
+
+        function toggleAudioSettings() {
+            appState.audioEnabled = !appState.audioEnabled;
+            document.getElementById('adhanSoundCheckbox').checked = appState.audioEnabled;
+            saveAudioPrefs();
+            updateAudioHeaderUI();
+            showToast(appState.audioEnabled ? 'تم تفعيل التنبيهات الصوتية للأذان' : 'تم كتم صوت التنبيهات', appState.audioEnabled ? 'emerald' : 'amber');
+        }
+
+        function saveAudioPrefs() {
+            appState.audioEnabled = document.getElementById('adhanSoundCheckbox').checked;
+            appState.preAdhanAlert = document.getElementById('preAdhanCheckbox').checked;
+            appState.adhanTone = document.getElementById('adhanToneSelect').value;
+
+            localStorage.setItem('jeddah_audio', appState.audioEnabled);
+            localStorage.setItem('jeddah_preadhan', appState.preAdhanAlert);
+            localStorage.setItem('jeddah_tone', appState.adhanTone);
+            updateAudioHeaderUI();
+        }
+
+        function updateAudioHeaderUI() {
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioStatusText');
+            if (appState.audioEnabled) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                text.textContent = 'التنبيه مفعّل';
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+                text.textContent = 'الصوت مكتوم';
+            }
+            lucide.createIcons();
+        }
+
+        /**
+         * ============================================================================
+         * التحكم في المظهر (الوضع الليلي / النهاري + وضع الشاشات الذكية + ملء الشاشة)
+         * ============================================================================
+         */
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            localStorage.setItem('jeddah_theme', newTheme);
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                body.classList.remove('islamic-pattern-light', 'text-slate-900');
+                body.classList.add('islamic-pattern-dark', 'text-slate-100');
+                icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.classList.remove('dark');
+                body.classList.remove('islamic-pattern-dark', 'text-slate-100');
+                body.classList.add('islamic-pattern-light', 'text-slate-900');
+                icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleTvMode() {
+            document.body.classList.toggle('tv-mode');
+            const isTv = document.body.classList.contains('tv-mode');
+            const btn = document.getElementById('tvModeBtn');
+            if (isTv) {
+                btn.classList.add('ring-2', 'ring-sky-500');
+                showToast('تم تفعيل وضع الشاشات الذكية والمساجد (خطوط كبيرة)', 'emerald');
+            } else {
+                btn.classList.remove('ring-2', 'ring-sky-500');
+                showToast('تمت العودة للوضع القياسي', 'amber');
+            }
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast('المتصفح لا يسمح بملء الشاشة تلقائياً', 'amber');
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleTimeFormat() {
+            appState.is24Hour = !appState.is24Hour;
+            localStorage.setItem('jeddah_24h', appState.is24Hour);
+            document.getElementById('formatBtn').textContent = appState.is24Hour ? 'نظام 24 ساعة' : 'نظام 12 ساعة';
+            renderPrayerCards(currentHighlightedPrayer);
+            updateCountdownAndStatus();
+        }
+
+        function updateIqamahOffset() {
+            appState.iqamahOffset = parseInt(document.getElementById('iqamahOffsetSelect').value, 10);
+            localStorage.setItem('jeddah_iqamah', appState.iqamahOffset);
+            renderPrayerCards(currentHighlightedPrayer);
+            updateCountdownAndStatus();
+            showToast(`تم ضبط وقت الإقامة على ${appState.iqamahOffset} دقيقة بعد الأذان`, 'emerald');
+        }
+
+        /**
+         * ============================================================================
+         * بوصلة القبلة التفاعلية لمدينة جدة
+         * ============================================================================
+         */
+        function updateDistrictQibla() {
+            const angle = document.getElementById('jeddahDistrictSelect').value;
+            document.getElementById('qiblaAngleText').textContent = `${angle}°`;
+            document.getElementById('qiblaPointer').style.transform = `rotate(${angle}deg)`;
+        }
+
+        function activateDeviceCompass() {
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            window.addEventListener('deviceorientation', handleOrientation);
+                            showToast('تم تفعيل حساس البوصلة بنجاح', 'emerald');
+                        } else {
+                            showToast('تم رفض إذن الوصول لحساس البوصلة', 'amber');
+                        }
+                    })
+                    .catch(() => showToast('حساس البوصلة غير مدعوم على هذا الجهاز', 'amber'));
+            } else if ('ondeviceorientation' in window) {
+                window.addEventListener('deviceorientation', handleOrientation);
+                showToast('تم تفعيل تتبع اتجاه الجهاز (متاح على الهواتف المزودة ببوصلة)', 'emerald');
+            } else {
+                showToast('جهازك الحالي لا يحتوي على مستشعر بوصلة رقمي', 'amber');
+            }
+        }
+
+        function handleOrientation(event) {
+            const heading = event.webkitCompassHeading || (360 - event.alpha);
+            if (heading) {
+                document.getElementById('compassDial').style.transform = `rotate(${-heading}deg)`;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * المسبحة الإلكترونية والأذكار
+         * ============================================================================
+         */
+        function incrementTasbih() {
+            appState.tasbihCount += 1;
+            document.getElementById('tasbihCount').textContent = appState.tasbihCount;
+            localStorage.setItem('jeddah_tasbih', appState.tasbihCount);
+
+            // اهتزاز خفيف على الهواتف الذكية
+            if (navigator.vibrate) navigator.vibrate(25);
+
+            if (appState.tasbihCount % 33 === 0) {
+                showToast(`ما شاء الله! أتممت ${appState.tasbihCount} تسبيحة`, 'emerald');
+            }
+        }
+
+        function resetTasbih() {
+            appState.tasbihCount = 0;
+            document.getElementById('tasbihCount').textContent = '0';
+            localStorage.setItem('jeddah_tasbih', '0');
+            showToast('تم تصفير عداد التسبيح', 'amber');
+        }
+
+        function nextDhikr() {
+            appState.currentDhikrIndex = (appState.currentDhikrIndex + 1) % ADHKAR_LIST.length;
+            const item = ADHKAR_LIST[appState.currentDhikrIndex];
+            document.getElementById('dhikrText').textContent = item.text;
+            document.getElementById('dhikrReward').textContent = item.reward;
+        }
+
+        /**
+         * ============================================================================
+         * الجدول الشهري لأوقات الصلاة في جدة (Modal + Export CSV)
+         * ============================================================================
+         */
+        async function openMonthlyModal() {
+            const modal = document.getElementById('monthlyModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const tbody = document.getElementById('monthlyTableBody');
+            const now = getJeddahDateObject();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const todayDay = now.getDate();
+
+            try {
+                const url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=Jeddah&country=Saudi%20Arabia&method=4`;
+                const res = await fetch(url);
+                const json = await res.json();
+                appState.monthlyData = json.data;
+
+                document.getElementById('monthlyModalSubtitle').textContent = `شهر ${month} / ${year} م • تقويم أم القرى الرسمي`;
+
+                tbody.innerHTML = appState.monthlyData.map((dayObj, idx) => {
+                    const isToday = (idx + 1) === todayDay;
+                    const t = dayObj.timings;
+                    const clean = (s) => formatDisplayTime(s.split(' ')[0]);
+                    const rowClass = isToday
+                        ? 'bg-emerald-500/20 font-black text-emerald-900 dark:text-emerald-300'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300';
+
+                    return `
+                        <tr class="${rowClass}">
+                            <td class="p-3 whitespace-nowrap">${dayObj.date.gregorian.date} ${isToday ? '(اليوم)' : ''}</td>
+                            <td class="p-3 whitespace-nowrap">${dayObj.date.hijri.day} ${dayObj.date.hijri.month.ar}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Fajr)}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Sunrise)}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Dhuhr)}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Asr)}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Maghrib)}</td>
+                            <td class="p-3" dir="ltr">${clean(t.Isha)}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (e) {
+                // توليد جدول الشهر محلياً في حال عدم توفر الإنترنت
+                const daysInMonth = new Date(year, month, 0).getDate();
+                let rowsHtml = '';
+                appState.monthlyData = [];
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const iterDate = new Date(year, month - 1, d);
+                    const t = calculateJeddahPrayerTimesOffline(iterDate);
+                    const isToday = d === todayDay;
+                    const gDate = `${String(d).padStart(2, '0')}-${String(month).padStart(2, '0')}-${year}`;
+                    const hDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long' }).format(iterDate);
+
+                    appState.monthlyData.push({
+                        date: { gregorian: { date: gDate }, hijri: { day: hDate, month: { ar: '' } } },
+                        timings: t
+                    });
+
+                    rowsHtml += `
+                        <tr class="${isToday ? 'bg-emerald-500/20 font-black' : 'text-slate-700 dark:text-slate-300'}">
+                            <td class="p-3">${gDate}</td>
+                            <td class="p-3">${hDate}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Fajr)}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Sunrise)}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Dhuhr)}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Asr)}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Maghrib)}</td>
+                            <td class="p-3" dir="ltr">${formatDisplayTime(t.Isha)}</td>
+                        </tr>
+                    `;
+                }
+                tbody.innerHTML = rowsHtml;
+            }
+        }
+
+        function closeMonthlyModal() {
+            const modal = document.getElementById('monthlyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function exportMonthlyCSV() {
+            if (!appState.monthlyData.length) return;
+            let csv = '\uFEFFالتاريخ الميلادي,التاريخ الهجري,الفجر,الشروق,الظهر,العصر,المغرب,العشاء\n';
+            appState.monthlyData.forEach(item => {
+                const t = item.timings;
+                const clean = (s) => s.split(' ')[0];
+                const hStr = `${item.date.hijri.day} ${item.date.hijri.month.ar}`.trim();
+                csv += `${item.date.gregorian.date},${hStr},${clean(t.Fajr)},${clean(t.Sunrise)},${clean(t.Dhuhr)},${clean(t.Asr)},${clean(t.Maghrib)},${clean(t.Isha)}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'jeddah-prayer-times.csv';
+            link.click();
+            showToast('تم تصدير جدول أوقات الصلاة بصيغة CSV', 'emerald');
+        }
+
+        /**
+         * إشعارات Toast عصرية بدلاً من alert()
+         */
+        function showToast(message, type = 'emerald') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'emerald'
+                ? 'bg-emerald-900/95 border-emerald-500/50 text-white'
+                : 'bg-amber-900/95 border-amber-500/50 text-amber-100';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'emerald' ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
